@@ -56,6 +56,8 @@ export class Particle {
         );
 
         this.calculatePositions();
+        // 直接从树形位置起步，避免开场时所有粒子叠在原点、看起来只有一个球
+        this.mesh.position.copy(this.posTree);
     }
 
     calculatePositions() {
